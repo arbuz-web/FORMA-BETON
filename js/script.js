@@ -97,6 +97,10 @@ const phone = document.querySelector('#phone');
 const clientName = document.querySelector('#client-name');
 const statusMessage = document.querySelector('#form-status');
 form.querySelector('button').disabled = false;
+phone.addEventListener('input', () => {
+  const digits = phone.value.replace(/\D/g, '').slice(0, 11);
+  if (phone.value !== digits) phone.value = digits;
+});
 function validateFields() {
   const digits = phone.value.replace(/\D/g, '');
   const validPhone = /^[+]?\d[\d\s()\-]*$/.test(phone.value.trim())
