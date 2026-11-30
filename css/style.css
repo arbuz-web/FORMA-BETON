@@ -190,8 +190,18 @@ textarea { resize: vertical; }
 #form-status { border-left: 2px solid var(--sand); padding-left: 14px; }
 .footer { padding-block: 40px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .footer-contacts { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; width: 100%; font-size: 14px; }
-.footer-socials { display: flex; gap: 8px; }
-.footer-socials img { width: 38px; height: 38px; padding: 8px; border: 1px solid var(--line); border-radius: 50%; transition: background .25s, border-color .25s; }
+.footer-address-note { color: var(--muted); font-size: .88em; }
+.footer-socials { --social-size: 38px; display: flex; flex: none; align-items: center; gap: 8px; }
+.footer-socials > img {
+  flex: 0 0 var(--social-size);
+  width: var(--social-size);
+  height: var(--social-size);
+  padding: 8px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  transition: background .25s, border-color .25s;
+}
 .footer-socials img:hover { background: var(--stone); border-color: var(--olive); }
 .footer-bottom { display: flex; flex-wrap: wrap; gap: 14px; justify-content: space-between; width: 100%; font-size: 13px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; }
 .legal { max-width: 1040px; margin: clamp(46px, 7vw, 100px) auto; }
@@ -283,6 +293,8 @@ textarea { resize: vertical; }
   .faq summary { padding-block: 17px; }
   .contact .lead, .demo-note { margin-top: 18px; }
   .footer nav { flex-wrap: wrap; gap: 2px 16px; }
+  .footer-socials { --social-size: 34px; }
+  .footer-socials > img { padding: 7px; }
   .footer { padding-bottom: max(25px, env(safe-area-inset-bottom)); }
   .legal h1 { font-size: clamp(32px, 7.6vw, 46px); }
 }
